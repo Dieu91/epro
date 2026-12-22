@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a3d7d">
+<title>E-pro Lesson 1: /ɑː/ và /ʌ/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f7fc;--ink:#14213d;--main:#1a3d7d;--soft:#e4ecf8;--acc:#ed1c24;--ok:#13895f;--bad:#c62828;--line:#dbe3f0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.ipa{font-family:"Noto Sans","Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 16px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--main);color:#fff;padding:22px 18px 18px}
+header h1{margin:0;font-size:clamp(26px,7vw,40px);line-height:1.05;font-weight:800}
+header h1 .ipa{color:#ffb3b6}
+.logo{display:block;height:44px;width:auto;margin-bottom:14px}
+header p{margin:8px 0 0;opacity:.9;max-width:60ch}
+.stats{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.stats div{background:rgba(255,255,255,.14);border-radius:12px;padding:6px 12px;font-size:14px}
+.stats b{font-size:18px}
+</style>
+<header>
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="logo" role="img" aria-label="Eflita" viewBox="0 0 184.963 69.6617">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0.429688 0 L 86 0 L 86 69.324219 L 0.429688 69.324219 Z M 0.429688 0 "/>
+</clipPath>
+<clipPath id="clip-1">
+<path clip-rule="nonzero" d="M 161 22 L 184.496094 22 L 184.496094 52 L 161 52 Z M 161 22 "/>
+</clipPath>
+<clipPath id="clip-2">
+<path clip-rule="nonzero" d="M 92 54 L 184.496094 54 L 184.496094 63 L 92 63 Z M 92 54 "/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip-0)">
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 83.316406 21.585938 C 76.101562 3.878906 55.820312 -4.652344 38.117188 2.566406 C 23.078125 8.699219 14.691406 24.25 16.917969 39.644531 C 16.917969 39.644531 21.816406 40.308594 28.933594 40.777344 C 28.457031 38.921875 28.171875 36.984375 28.171875 34.980469 C 28.171875 22.097656 38.617188 11.65625 51.5 11.65625 C 64.382812 11.65625 74.824219 22.097656 74.824219 34.980469 C 74.824219 36.035156 74.800781 36.566406 74.734375 37.371094 C 63.207031 42.117188 44.867188 44.46875 26.835938 44.136719 C 24.316406 44.070312 20.351562 43.847656 17.101562 43.40625 C -0.121094 41.972656 6.976562 30.101562 10.015625 28.222656 C 6.054688 28.996094 1.792969 33.078125 0.757812 37.078125 C -0.253906 40.972656 1.089844 45.644531 4.496094 48.132812 C 7.242188 50.234375 12.890625 51.675781 19.996094 52.328125 C 20.453125 52.367188 20.941406 52.402344 21.421875 52.4375 C 29.699219 66.332031 46.777344 72.777344 62.34375 67.480469 C 62.546875 67.417969 62.972656 67.273438 63.566406 67.046875 C 63.808594 66.957031 64.054688 66.886719 64.296875 66.789062 C 65.644531 66.238281 66.949219 65.597656 68.210938 64.890625 C 73.464844 62.023438 80.742188 56.554688 83.957031 47.1875 C 79.257812 53.601562 68.4375 60.429688 56.792969 60.226562 C 49.792969 60.359375 42.484375 58.386719 36.203125 52.808594 C 63.003906 53.03125 80.0625 46.382812 85.132812 41.875 C 86.582031 35.070312 85.953125 28.050781 83.316406 21.585938 "/>
+</g>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 109.625 8.867188 C 105.570312 8.867188 102.128906 10.042969 99.714844 12.011719 C 97.1875 14.136719 95.675781 17.519531 95.675781 21.058594 L 95.675781 24.273438 L 92.0625 24.273438 L 92.0625 29.90625 L 95.675781 29.90625 L 95.675781 49.179688 L 103.035156 49.179688 L 103.035156 29.90625 L 108.449219 29.90625 L 108.449219 24.273438 L 102.988281 24.273438 L 102.988281 21.027344 C 102.988281 18.695312 104.4375 15.25 108.492188 15.277344 C 109.902344 15.289062 112.148438 15.46875 114.277344 16.769531 L 114.277344 49.371094 L 121.632812 49.371094 L 121.632812 12.285156 C 121.632812 12.285156 116.304688 8.867188 109.625 8.867188 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 127.585938 49.371094 L 134.941406 49.371094 L 134.941406 23.097656 L 127.585938 23.097656 Z M 127.585938 49.371094 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 131.269531 13.214844 C 130.097656 13.214844 129.042969 13.625 128.296875 14.371094 C 127.578125 15.09375 127.1875 16.082031 127.191406 17.160156 C 127.1875 18.246094 127.582031 19.246094 128.304688 19.96875 C 129.035156 20.699219 130.058594 21.105469 131.191406 21.105469 C 132.425781 21.105469 133.480469 20.699219 134.238281 19.9375 C 134.953125 19.222656 135.34375 18.234375 135.335938 17.160156 L 135.335938 17.15625 C 135.3125 14.835938 133.636719 13.214844 131.269531 13.214844 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 151.472656 15.238281 L 144.257812 16.984375 L 144.257812 25.320312 L 140.453125 25.320312 L 140.453125 30.953125 L 144.257812 30.953125 L 144.257812 40.824219 C 144.257812 44.4375 144.972656 46.949219 146.445312 48.507812 C 147.796875 49.964844 149.988281 50.800781 152.464844 50.800781 C 154.414062 50.800781 156.289062 50.535156 157.476562 50.089844 L 157.679688 50.015625 L 157.527344 43.550781 L 157.152344 43.652344 C 156.675781 43.78125 155.847656 43.933594 154.613281 43.933594 C 152.355469 43.933594 151.472656 42.640625 151.472656 39.320312 L 151.472656 30.953125 L 157.886719 30.953125 L 157.886719 25.320312 L 151.472656 25.320312 Z M 151.472656 15.238281 "/>
+<g clip-path="url(#clip-1)">
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 177.746094 45.496094 L 176.234375 44.027344 C 175.359375 44.828125 174.15625 45.398438 172.652344 45.398438 C 170.4375 45.398438 168.277344 44.257812 168.230469 41.832031 C 168.179688 39.03125 170.304688 37.570312 173.148438 37.570312 C 176.671875 37.570312 177.679688 39.871094 177.796875 41.457031 L 177.796875 43.1875 Z M 184.480469 35.648438 L 184.480469 33.902344 C 184.480469 28.632812 183.019531 22.355469 173.683594 22.355469 C 170.015625 22.355469 166.34375 23.257812 163.863281 24.765625 L 163.660156 24.890625 L 165.414062 30.488281 L 165.75 30.277344 C 167.648438 29.078125 169.820312 28.402344 172.757812 28.332031 C 177.132812 28.265625 177.628906 31.167969 177.628906 32.058594 L 177.628906 32.746094 C 172.351562 30.957031 167.082031 32.78125 164.480469 35.371094 C 162.796875 37.046875 161.816406 39.59375 161.816406 42.171875 C 161.816406 46.265625 165.5 51.0625 172.210938 51.128906 C 173.820312 51.144531 175.851562 50.933594 177.796875 50.222656 L 177.796875 51.0625 L 184.496094 51.0625 L 184.496094 35.648438 Z M 184.480469 35.648438 "/>
+</g>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 161.640625 59.261719 L 162.367188 59.261719 L 162.007812 58.371094 Z M 161.640625 59.261719 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 149.878906 58.03125 C 149.640625 58.03125 149.4375 58.117188 149.269531 58.285156 C 149.105469 58.453125 149.023438 58.65625 149.023438 58.894531 C 149.023438 59.136719 149.105469 59.339844 149.269531 59.507812 C 149.4375 59.675781 149.640625 59.761719 149.878906 59.761719 C 150.117188 59.761719 150.316406 59.675781 150.484375 59.507812 C 150.648438 59.339844 150.730469 59.136719 150.730469 58.894531 C 150.730469 58.65625 150.648438 58.453125 150.484375 58.285156 C 150.316406 58.117188 150.117188 58.03125 149.878906 58.03125 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 133.695312 58.03125 C 133.460938 58.03125 133.257812 58.117188 133.089844 58.289062 C 132.925781 58.457031 132.839844 58.660156 132.839844 58.894531 C 132.839844 59.132812 132.925781 59.335938 133.089844 59.503906 C 133.257812 59.675781 133.460938 59.761719 133.695312 59.761719 C 133.933594 59.761719 134.132812 59.675781 134.300781 59.503906 C 134.46875 59.335938 134.550781 59.132812 134.550781 58.894531 C 134.550781 58.660156 134.46875 58.457031 134.300781 58.289062 C 134.132812 58.117188 133.933594 58.03125 133.695312 58.03125 "/>
+<g clip-path="url(#clip-2)">
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 162.722656 60.144531 L 162.535156 59.675781 L 161.476562 59.675781 L 161.285156 60.144531 L 160.789062 60.144531 L 161.699219 58.058594 L 161.128906 58.058594 L 161.128906 57.644531 L 162.160156 57.644531 L 163.222656 60.144531 Z M 159.71875 60.144531 L 159.167969 60.144531 L 158.6875 59.296875 L 158.171875 60.144531 L 157.652344 60.144531 L 158.421875 58.894531 L 157.65625 57.644531 L 158.203125 57.644531 L 158.683594 58.492188 L 159.199219 57.644531 L 159.71875 57.644531 L 158.949219 58.894531 Z M 154.710938 60.199219 L 153.097656 58.613281 L 153.097656 60.144531 L 152.636719 60.144531 L 152.636719 57.59375 L 154.246094 59.179688 L 154.246094 57.644531 L 154.710938 57.644531 Z M 150.832031 59.828125 C 150.570312 60.074219 150.253906 60.199219 149.878906 60.199219 C 149.5 60.199219 149.183594 60.074219 148.925781 59.828125 C 148.664062 59.582031 148.535156 59.269531 148.535156 58.894531 C 148.535156 58.523438 148.664062 58.210938 148.925781 57.964844 C 149.183594 57.71875 149.5 57.59375 149.878906 57.59375 C 150.183594 57.59375 150.453125 57.683594 150.691406 57.855469 L 150.816406 57.398438 L 151.101562 57.398438 L 151.015625 57.769531 L 150.738281 57.890625 C 151.058594 58.144531 151.21875 58.480469 151.21875 58.894531 C 151.21875 59.269531 151.089844 59.582031 150.832031 59.828125 M 147.386719 57.769531 L 147.121094 57.886719 L 147.121094 59.128906 C 147.121094 59.441406 147.011719 59.699219 146.800781 59.898438 C 146.585938 60.097656 146.324219 60.199219 146.007812 60.199219 C 145.691406 60.199219 145.429688 60.097656 145.214844 59.898438 C 145.003906 59.699219 144.898438 59.441406 144.898438 59.128906 L 144.898438 57.644531 L 145.359375 57.644531 L 145.359375 59.027344 C 145.359375 59.234375 145.414062 59.40625 145.527344 59.542969 C 145.644531 59.6875 145.804688 59.761719 146.007812 59.761719 C 146.210938 59.761719 146.371094 59.6875 146.488281 59.542969 C 146.601562 59.40625 146.65625 59.234375 146.65625 59.027344 L 146.65625 57.644531 L 147.121094 57.644531 L 147.1875 57.398438 L 147.472656 57.398438 Z M 142.503906 60.199219 L 141.398438 57.644531 L 141.894531 57.644531 L 142.503906 59.175781 L 143.113281 57.644531 L 143.609375 57.644531 Z M 138.527344 60.199219 L 136.914062 58.613281 L 136.914062 60.144531 L 136.453125 60.144531 L 136.453125 57.59375 L 138.066406 59.179688 L 138.066406 57.644531 L 138.527344 57.644531 Z M 134.648438 59.824219 C 134.386719 60.074219 134.070312 60.199219 133.695312 60.199219 C 133.320312 60.199219 133.003906 60.074219 132.746094 59.824219 C 132.484375 59.578125 132.355469 59.265625 132.355469 58.894531 C 132.355469 58.523438 132.484375 58.214844 132.746094 57.964844 C 133.003906 57.71875 133.320312 57.59375 133.695312 57.59375 C 134.070312 57.59375 134.386719 57.71875 134.648438 57.964844 C 134.90625 58.214844 135.039062 58.523438 135.039062 58.894531 C 135.039062 59.265625 134.90625 59.578125 134.648438 59.824219 M 129.441406 59.503906 C 129.609375 59.675781 129.808594 59.761719 130.046875 59.761719 C 130.335938 59.761719 130.566406 59.644531 130.738281 59.414062 L 131.113281 59.683594 C 130.839844 60.027344 130.484375 60.199219 130.046875 60.199219 C 129.671875 60.199219 129.355469 60.074219 129.09375 59.824219 C 128.832031 59.578125 128.703125 59.265625 128.703125 58.894531 C 128.703125 58.523438 128.832031 58.214844 129.09375 57.964844 C 129.355469 57.71875 129.671875 57.59375 130.046875 57.59375 C 130.484375 57.59375 130.839844 57.765625 131.113281 58.109375 L 130.730469 58.394531 C 130.5625 58.152344 130.335938 58.03125 130.046875 58.03125 C 129.808594 58.03125 129.609375 58.117188 129.441406 58.289062 C 129.273438 58.457031 129.191406 58.660156 129.191406 58.894531 C 129.191406 59.132812 129.273438 59.335938 129.441406 59.503906 M 126.261719 58.976562 C 126.261719 59.246094 126.160156 59.5 125.953125 59.738281 C 125.695312 60.042969 125.351562 60.199219 124.921875 60.199219 C 124.542969 60.199219 124.226562 60.074219 123.96875 59.824219 C 123.707031 59.578125 123.578125 59.265625 123.578125 58.894531 C 123.578125 58.523438 123.707031 58.214844 123.96875 57.964844 C 124.226562 57.71875 124.542969 57.59375 124.921875 57.59375 C 125.355469 57.59375 125.714844 57.765625 125.984375 58.109375 L 125.605469 58.394531 C 125.4375 58.152344 125.207031 58.03125 124.921875 58.03125 C 124.683594 58.03125 124.480469 58.117188 124.3125 58.289062 C 124.148438 58.457031 124.0625 58.660156 124.0625 58.894531 C 124.0625 59.132812 124.148438 59.335938 124.3125 59.503906 C 124.480469 59.675781 124.683594 59.761719 124.921875 59.761719 C 125.132812 59.761719 125.3125 59.699219 125.464844 59.578125 C 125.617188 59.457031 125.714844 59.289062 125.765625 59.082031 L 124.914062 59.082031 L 124.914062 58.644531 L 126.261719 58.644531 Z M 122.160156 60.199219 L 120.546875 58.613281 L 120.546875 60.144531 L 120.085938 60.144531 L 120.085938 57.59375 L 121.699219 59.179688 L 121.699219 57.644531 L 122.160156 57.644531 Z M 118.511719 59.128906 C 118.511719 59.441406 118.402344 59.699219 118.191406 59.898438 C 117.980469 60.097656 117.714844 60.199219 117.398438 60.199219 C 117.085938 60.199219 116.820312 60.097656 116.605469 59.898438 C 116.394531 59.699219 116.289062 59.441406 116.289062 59.128906 L 116.289062 57.644531 L 116.75 57.644531 L 116.75 59.027344 C 116.75 59.234375 116.804688 59.40625 116.917969 59.542969 C 117.039062 59.6875 117.199219 59.761719 117.398438 59.761719 C 117.601562 59.761719 117.761719 59.6875 117.878906 59.542969 C 117.992188 59.40625 118.046875 59.234375 118.046875 59.027344 L 118.046875 57.644531 L 118.511719 57.644531 Z M 113.214844 59.503906 C 113.382812 59.675781 113.585938 59.761719 113.820312 59.761719 C 114.113281 59.761719 114.34375 59.644531 114.511719 59.414062 L 114.886719 59.683594 C 114.613281 60.027344 114.257812 60.199219 113.820312 60.199219 C 113.445312 60.199219 113.128906 60.074219 112.871094 59.824219 C 112.609375 59.578125 112.480469 59.265625 112.480469 58.894531 C 112.480469 58.523438 112.609375 58.214844 112.871094 57.964844 C 113.128906 57.71875 113.445312 57.59375 113.820312 57.59375 C 114.257812 57.59375 114.613281 57.765625 114.886719 58.109375 L 114.503906 58.394531 C 114.339844 58.152344 114.109375 58.03125 113.820312 58.03125 C 113.585938 58.03125 113.382812 58.117188 113.214844 58.289062 C 113.046875 58.457031 112.964844 58.660156 112.964844 58.894531 C 112.964844 59.132812 113.046875 59.335938 113.214844 59.503906 M 116.621094 56.914062 L 117.398438 57.113281 L 117.398438 57.402344 L 116.621094 57.203125 Z M 183.226562 54.671875 L 93.574219 54.671875 C 92.960938 54.671875 92.457031 55.171875 92.457031 55.789062 L 92.457031 61.242188 C 92.457031 61.859375 92.960938 62.359375 93.574219 62.359375 L 183.226562 62.359375 C 183.839844 62.359375 184.34375 61.859375 184.34375 61.242188 L 184.34375 55.789062 C 184.34375 55.171875 183.839844 54.671875 183.226562 54.671875 "/>
+</g>
+</svg>
+  <h1>Lesson 1: <span class="ipa">/ɑː/</span> và <span class="ipa">/ʌ/</span></h1>
+  <p>Luyện ngay trên trang: nghe mẫu, đọc cho máy nghe, ghi âm để tự so sánh. Giọng Anh–Anh.</p>
+  <div class="stats"><div>Đọc đúng <b id="sWords">0</b>/60 từ</div><div>Nghe chọn <b id="sQuiz">–</b></div><div>Cặp từ <b id="sPairs">0</b>/20</div></div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs button{background:var(--soft);color:var(--main);font-weight:600;font-size:15px;padding:8px 6px}
+.tabs button[aria-selected=true]{background:var(--main);color:#fff}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+.note{font-size:13px;color:#6b6475;margin:14px 2px 0}
+</style>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-t="learn" aria-selected="true">1. Từ vựng</button>
+  <button role="tab" data-t="quiz" aria-selected="false">2. Nghe chọn</button>
+  <button role="tab" data-t="pairs" aria-selected="false">3. Cặp từ</button>
+</nav>
+
+<main>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tips div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.tips b{display:block;font-size:20px;color:var(--main)}
+.filter{display:flex;gap:6px;margin-bottom:10px}
+.filter button{min-height:40px;padding:6px 14px;background:#fff;border:1px solid var(--line);font-size:14px}
+.filter button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 16px;text-align:center}
+.tag{display:inline-block;background:var(--soft);color:var(--main);border-radius:99px;padding:2px 12px;font-size:14px}
+.word{font-size:clamp(44px,14vw,64px);font-weight:800;line-height:1.1;margin:10px 0 2px}
+.ipaBig{font-size:22px;color:#5a5466}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.btns .main{grid-column:1/-1;background:var(--acc);color:#fff;font-weight:600;font-size:18px;min-height:58px}
+.btns .sec{background:var(--soft);color:var(--main);font-weight:600}
+.res{min-height:28px;margin-top:12px;font-weight:600}
+.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+audio{width:100%;margin-top:8px}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.pager button{background:#fff;border:1px solid var(--line);font-weight:600}
+.done{color:var(--ok)}
+</style>
+<section id="learn">
+  <div class="tips">
+    <div><b class="ipa">/ɑː/</b>Âm dài. Mở miệng rộng, hạ thấp lưỡi. Giọng Anh không đọc âm r cuối: car <span class="ipa">/kɑː/</span>.</div>
+    <div><b class="ipa">/ʌ/</b>Âm ngắn, gọn. Miệng mở vừa, bật nhanh ở giữa miệng: cup <span class="ipa">/kʌp/</span>.</div>
+  </div>
+  <div class="filter" role="group" aria-label="Lọc theo âm">
+    <button data-f="all" aria-pressed="true">Tất cả</button>
+    <button data-f="a" aria-pressed="false" class="ipa">/ɑː/</button>
+    <button data-f="u" aria-pressed="false" class="ipa">/ʌ/</button>
+  </div>
+  <div class="card">
+    <span class="tag ipa" id="cTag"></span>
+    <div class="word" id="cWord"></div>
+    <div class="ipaBig ipa" id="cIpa"></div>
+    <div class="btns">
+      <button class="main" id="bSay">Đọc để máy nghe</button>
+      <button class="sec" id="bListen">Nghe mẫu</button>
+      <button class="sec" id="bRec">Ghi âm 4 giây</button>
+    </div>
+    <div class="res" id="cRes" aria-live="polite"></div>
+    <audio id="cAudio" controls hidden></audio>
+  </div>
+  <div class="pager">
+    <button id="bPrev">← Trước</button>
+    <span id="cCount"></span>
+    <button id="bNext">Tiếp →</button>
+  </div>
+  <p class="note">Theo giọng Anh–Anh, các từ class, bath, laugh, ask, fast… đọc với âm <span class="ipa">/ɑː/</span> (giọng Mỹ đọc <span class="ipa">/æ/</span>).</p>
+</section>
+
+<style>
+.qbox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 16px;text-align:center}
+.qplay{background:var(--main);color:#fff;font-weight:600;font-size:18px;width:100%;min-height:64px}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.qopts button{background:var(--soft);color:var(--ink);font-size:15px;min-height:72px;line-height:1.3}
+.qopts b{display:block;font-size:24px;color:var(--main)}
+.qopts button.right{background:var(--ok);color:#fff}.qopts button.right b{color:#fff}
+.qopts button.wrong{background:var(--bad);color:#fff}.qopts button.wrong b{color:#fff}
+.qprog{height:8px;background:var(--soft);border-radius:8px;margin-bottom:14px;overflow:hidden}
+.qprog i{display:block;height:100%;background:var(--acc);width:0}
+</style>
+<section id="quiz" hidden>
+  <div class="qprog"><i id="qBar"></i></div>
+  <div class="qbox" id="qBox"></div>
+</section>
+
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:10px}
+.pw{border-radius:12px;background:var(--bg);padding:8px;text-align:center}
+.pw .w{font-size:22px;font-weight:800}
+.pw .i{font-size:14px;color:#5a5466}
+.pw .row{display:flex;gap:6px;margin-top:6px}
+.pw button{flex:1;min-height:44px;padding:6px;font-size:14px;font-weight:600;background:var(--soft);color:var(--main)}
+.pw button.sayp{background:var(--acc);color:#fff}
+.pw .r{min-height:20px;font-size:13px;font-weight:600;margin-top:4px}
+.pw.okd{background:#e2f5ec}
+</style>
+<section id="pairs" hidden>
+  <p style="margin-top:0">Mỗi cặp chỉ khác nhau một âm. Đọc từng từ, máy nghe ra đúng từ thì từ đó chuyển màu xanh.</p>
+  <div id="pList"></div>
+</section>
+
+<style>
+details{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+#dev li{margin:4px 0}
+</style>
+<details>
+  <summary>Kiểm tra thiết bị (dùng khi thử nhúng vào GHL)</summary>
+  <ul id="dev"></ul>
+  <button class="sec" id="bMic" style="background:var(--soft);color:var(--main);font-weight:600">Thử xin quyền micro</button>
+  <div id="micRes" style="margin-top:8px"></div>
+</details>
+<p class="note">Bản thử. Phần "máy nghe" dùng nhận dạng giọng nói có sẵn trên điện thoại: nó chỉ cho biết máy có nghe ra đúng từ hay không, chưa chấm từng âm như ELSA. Máy chấm từng âm sẽ được nối ở bước sau. Âm mẫu tạm thời là giọng đọc của điện thoại.</p>
+</main>
+
+<script>
+{
+const A=[["car","kɑː"],["start","stɑːt"],["dark","dɑːk"],["hard","hɑːd"],["far","fɑː"],["farm","fɑːm"],["calm","kɑːm"],["heart","hɑːt"],["part","pɑːt"],["father","ˈfɑːðə"],["park","pɑːk"],["star","stɑː"],["yard","jɑːd"],["are","ɑː"],["large","lɑːdʒ"],["charge","tʃɑːdʒ"],["march","mɑːtʃ"],["class","klɑːs"],["bath","bɑːθ"],["laugh","lɑːf"],["pass","pɑːs"],["ask","ɑːsk"],["answer","ˈɑːnsə"],["half","hɑːf"],["fast","fɑːst"],["last","lɑːst"],["path","pɑːθ"],["smart","smɑːt"],["sharp","ʃɑːp"],["target","ˈtɑːɡɪt"]];
+const U=[["cup","kʌp"],["luck","lʌk"],["duck","dʌk"],["sun","sʌn"],["shut","ʃʌt"],["cut","kʌt"],["jump","dʒʌmp"],["fun","fʌn"],["run","rʌn"],["come","kʌm"],["some","sʌm"],["mother","ˈmʌðə"],["brother","ˈbrʌðə"],["other","ˈʌðə"],["up","ʌp"],["but","bʌt"],["us","ʌs"],["under","ˈʌndə"],["young","jʌŋ"],["study","ˈstʌdi"],["love","lʌv"],["cover","ˈkʌvə"],["money","ˈmʌni"],["number","ˈnʌmbə"],["bus","bʌs"],["just","dʒʌst"],["touch","tʌtʃ"],["enough","ɪˈnʌf"],["rough","rʌf"],["country","ˈkʌntri"]];
+const W=[...A.map(([w,i])=>({w,i,s:"a"})),...U.map(([w,i])=>({w,i,s:"u"}))];
+const P=[["cut","kʌt","cart","kɑːt"],["hut","hʌt","heart","hɑːt"],["duck","dʌk","dark","dɑːk"],["cup","kʌp","carp","kɑːp"],["bun","bʌn","barn","bɑːn"],["much","mʌtʃ","march","mɑːtʃ"],["luck","lʌk","lark","lɑːk"],["come","kʌm","calm","kɑːm"],["cuff","kʌf","calf","kɑːf"],["bud","bʌd","bard","bɑːd"]];
+const ALIAS={are:["are","r"],some:["some","sum"],sun:["sun","son"],heart:["heart","hart"]};
+const SNAME={a:"/ɑː/",u:"/ʌ/"};
+const $=id=>document.getElementById(id);
+
+let S={words:{},pairs:{},quiz:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("epro-l1")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("epro-l1",JSON.stringify(S))}catch(e){}stats()};
+function stats(){$("sWords").textContent=W.filter(x=>S.words[x.w]).length;$("sPairs").textContent=Object.keys(S.pairs).length;$("sQuiz").textContent=S.quiz==null?"–":S.quiz+"/10"}
+
+/* Giọng đọc mẫu */
+let voice=null;
+function pick(){if(!("speechSynthesis"in window))return;const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang.replace("_","-")==="en-GB"&&/Daniel|Kate|Serena|Google UK/i.test(x.name))||v.find(x=>x.lang.replace("_","-")==="en-GB")||v.find(x=>/^en/.test(x.lang))||null}
+if("speechSynthesis"in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";if(voice)u.voice=voice;u.rate=.8;speechSynthesis.speak(u)}
+
+/* Máy nghe */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let busy=false;
+function listen(target,cb){
+  if(!SR){cb({err:"nosr"});return}
+  if(busy)return;busy=true;
+  const r=new SR();r.lang="en-GB";r.maxAlternatives=5;r.interimResults=false;let done=false;
+  const ok=ALIAS[target]||[target];
+  r.onresult=e=>{done=true;const alts=[...e.results[0]].map(a=>a.transcript.toLowerCase().replace(/[^a-z' ]/g," ").trim());cb({heard:alts[0]||"",ok:alts.some(a=>a.split(/\s+/).some(x=>ok.includes(x)))})};
+  r.onerror=e=>{done=true;cb({err:e.error})};
+  r.onend=()=>{busy=false;if(!done)cb({err:"no-speech"})};
+  try{r.start()}catch(e){busy=false;cb({err:"start"})}
+}
+function errText(e){return({nosr:"Trình duyệt này chưa hỗ trợ nhận dạng giọng nói. Hãy thử Chrome (Android) hoặc Safari (iPhone).","not-allowed":"Micro chưa được cho phép. Nếu trang nằm trong khóa học GHL, mã nhúng cần có allow=\"microphone\".","service-not-allowed":"Điện thoại chưa bật nhận dạng giọng nói (iPhone: bật Siri/Đọc chính tả).","no-speech":"Máy chưa nghe thấy gì, thử nói to và gần điện thoại hơn.","audio-capture":"Không tìm thấy micro.",network:"Cần kết nối mạng để máy nghe."})[e]||("Có lỗi: "+e)}
+
+/* Ghi âm */
+let rec=null,stream=null;
+async function record(btn,audio,msg){
+  if(rec&&rec.state==="recording"){rec.stop();return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){msg(e.name==="NotAllowedError"?errText("not-allowed"):"Không mở được micro: "+e.name);return}
+  const ch=[];rec=new MediaRecorder(stream);
+  rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());btn.textContent="Ghi âm 4 giây";audio.src=URL.createObjectURL(new Blob(ch,{type:rec.mimeType||"audio/mp4"}));audio.hidden=false;audio.play().catch(()=>{})};
+  rec.start();btn.textContent="Đang ghi… bấm để dừng";
+  setTimeout(()=>{if(rec&&rec.state==="recording")rec.stop()},4000);
+}
+
+/* Tabs */
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  ["learn","quiz","pairs"].forEach(id=>$(id).hidden=id!==b.dataset.t);
+  if(b.dataset.t==="quiz"&&!Q)newQuiz();
+}));
+
+/* 1. Từ vựng */
+let F="all",idx=0;
+const list=()=>F==="all"?W:W.filter(x=>x.s===F);
+function card(){
+  const L=list();idx=(idx+L.length)%L.length;const x=L[idx];
+  $("cTag").textContent=SNAME[x.s];$("cWord").textContent=x.w;$("cIpa").textContent="/"+x.i+"/";
+  $("cCount").innerHTML=(idx+1)+" / "+L.length+(S.words[x.w]?' <span class="done">✓</span>':"");
+  $("cRes").textContent="";$("cRes").className="res";$("cAudio").hidden=true;
+}
+document.querySelectorAll(".filter button").forEach(b=>b.addEventListener("click",()=>{F=b.dataset.f;idx=0;document.querySelectorAll(".filter button").forEach(x=>x.setAttribute("aria-pressed",x===b));card()}));
+$("bPrev").addEventListener("click",()=>{idx--;card()});
+$("bNext").addEventListener("click",()=>{idx++;card()});
+$("bListen").addEventListener("click",()=>say(list()[idx].w));
+$("bRec").addEventListener("click",e=>record(e.currentTarget,$("cAudio"),t=>{$("cRes").textContent=t;$("cRes").className="res bad"}));
+$("bSay").addEventListener("click",()=>{
+  const x=list()[idx],r=$("cRes");r.className="res";r.textContent="Đang nghe… mời bạn đọc từ "+x.w;
+  listen(x.w,o=>{
+    if(o.err){r.className="res bad";r.textContent=errText(o.err);return}
+    if(o.ok){S.words[x.w]=1;save();card();r.className="res ok";r.textContent="Tốt lắm! Máy nghe ra đúng \""+x.w+"\"."}
+    else{r.className="res bad";r.textContent="Máy nghe thành \""+(o.heard||"…")+"\". Nghe mẫu rồi thử lại nhé."}
+  });
+});
+
+/* 2. Nghe & chọn */
+let Q=null;
+function newQuiz(){
+  const pool=P.map(p=>Math.random()<.5?{w:p[0],s:"u"}:{w:p[2],s:"a"}).sort(()=>Math.random()-.5);
+  Q={items:pool,i:0,score:0,answered:false};drawQ();
+}
+function drawQ(){
+  $("qBar").style.width=(Q.i/Q.items.length*100)+"%";
+  if(Q.i>=Q.items.length){
+    S.quiz=Q.score;save();
+    $("qBox").innerHTML='<div class="word">'+Q.score+'/10</div><p>'+(Q.score>=8?"Rất tốt! Bạn đã phân biệt khá chắc hai âm.":"Nghe lại các cặp từ ở phần 3 rồi làm lại nhé.")+'</p><button class="qplay" id="qAgain">Làm lại</button>';
+    $("qAgain").addEventListener("click",newQuiz);return;
+  }
+  const it=Q.items[Q.i];Q.answered=false;
+  $("qBox").innerHTML='<p style="margin-top:0">Câu '+(Q.i+1)+'/10. Bấm nghe, rồi chọn âm bạn nghe được.</p><button class="qplay" id="qPlay">Nghe từ</button><div class="qopts"><button data-s="a"><b class="ipa">/ɑː/</b>dài, như car</button><button data-s="u"><b class="ipa">/ʌ/</b>ngắn, như cup</button></div><div class="res" id="qRes" aria-live="polite"></div>';
+  $("qPlay").addEventListener("click",()=>say(it.w));
+  $("qBox").querySelectorAll(".qopts button").forEach(b=>b.addEventListener("click",()=>{
+    if(Q.answered)return;Q.answered=true;const right=b.dataset.s===it.s;if(right)Q.score++;
+    b.classList.add(right?"right":"wrong");if(!right)$("qBox").querySelector('[data-s="'+it.s+'"]').classList.add("right");
+    $("qRes").className="res "+(right?"ok":"bad");$("qRes").textContent=(right?"Đúng! ":"Chưa đúng. ")+"Từ vừa nghe là \""+it.w+"\".";
+    setTimeout(()=>{Q.i++;drawQ()},1600);
+  }));
+}
+
+/* 3. Cặp từ */
+$("pList").innerHTML=P.map((p,k)=>'<div class="pair">'+[[p[0],p[1]],[p[2],p[3]]].map(([w,i])=>'<div class="pw'+(S.pairs[w]?" okd":"")+'" id="pw-'+w+'"><div class="w">'+w+'</div><div class="i ipa">/'+i+'/</div><div class="row"><button data-l="'+w+'">Nghe</button><button class="sayp" data-s="'+w+'">Đọc</button></div><div class="r" id="pr-'+w+'"></div></div>').join("")+'</div>').join("");
+$("pList").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.l){say(b.dataset.l);return}
+  const w=b.dataset.s,r=$("pr-"+w);r.style.color="";r.textContent="Đang nghe…";
+  listen(w,o=>{
+    if(o.err){r.style.color="var(--bad)";r.textContent=errText(o.err);return}
+    if(o.ok){r.style.color="var(--ok)";r.textContent="Đúng!";S.pairs[w]=1;$("pw-"+w).classList.add("okd");save()}
+    else{r.style.color="var(--bad)";r.textContent="Máy nghe: "+(o.heard||"…")}
+  });
+});
+
+/* Kiểm tra thiết bị */
+const inFrame=window.self!==window.top;
+$("dev").innerHTML=[
+  ["Đang chạy bên trong khung nhúng (iframe)",inFrame],
+  ["Giọng đọc mẫu",("speechSynthesis"in window)],
+  ["Nhận dạng giọng nói",!!SR],
+  ["Ghi âm (MediaRecorder)",("MediaRecorder"in window)&&!!navigator.mediaDevices]
+].map(([t,v])=>"<li>"+t+": <b>"+(v?"có":"không")+"</b></li>").join("");
+$("bMic").addEventListener("click",async()=>{
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());$("micRes").innerHTML='<b style="color:var(--ok)">Micro dùng được.</b>'}
+  catch(e){$("micRes").innerHTML='<b style="color:var(--bad)">Micro bị chặn ('+e.name+').</b> '+(inFrame?"Kiểm tra mã nhúng có allow=\"microphone\".":"")}
+});
+
+stats();card();
+}
+</script>
+</body>
+</html>

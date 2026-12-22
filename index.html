@@ -111,7 +111,6 @@ audio{width:100%;margin-top:8px}
     <button data-f="u" aria-pressed="false" class="ipa">/ʌ/</button>
   </div>
   <div class="card">
-    <span class="tag ipa" id="cTag"></span>
     <div class="word" id="cWord"></div>
     <div class="ipaBig ipa" id="cIpa"></div>
     <div class="btns">
@@ -240,7 +239,7 @@ let F="all",idx=0;
 const list=()=>F==="all"?W:W.filter(x=>x.s===F);
 function card(){
   const L=list();idx=(idx+L.length)%L.length;const x=L[idx];
-  $("cTag").textContent=SNAME[x.s];$("cWord").textContent=x.w;$("cIpa").textContent="/"+x.i+"/";
+  $("cWord").textContent=x.w;$("cIpa").textContent="/"+x.i+"/";
   $("cCount").innerHTML=(idx+1)+" / "+L.length+(S.words[x.w]?' <span class="done">✓</span>':"");
   $("cRes").textContent="";$("cRes").className="res";$("cAudio").hidden=true;
 }

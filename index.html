@@ -83,7 +83,7 @@ main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
 .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .tips div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
 .tips b{display:block;font-size:20px;color:var(--main)}
-.filter{display:flex;gap:6px;margin-bottom:10px}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .filter button{min-height:40px;padding:6px 14px;background:#fff;border:1px solid var(--line);font-size:14px}
 .filter button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 16px;text-align:center}
@@ -224,11 +224,11 @@ const W=D.words.map(([w,i,s])=>({w,i,s}));
 const P=D.pairs||[];
 const ALIAS=D.alias||{};
 const SN={};D.sounds.forEach(x=>SN[x.k]=x.ipa);
-const TITLE="Lesson "+N+": "+D.sounds.map(x=>'<span class="ipa">/'+esc0(x.ipa)+'/</span>').join(" và ");
-document.title="E-pro Lesson "+N+": "+D.sounds.map(x=>"/"+x.ipa+"/").join(" và ");
+const TITLE="Lesson "+N+": "+(D.title?esc0(D.title):D.sounds.map(x=>'<span class="ipa">/'+esc0(x.ipa)+'/</span>').join(" và "));
+document.title="E-pro Lesson "+N+": "+(D.title||D.sounds.map(x=>"/"+x.ipa+"/").join(" và "));
 $("hTitle").innerHTML=TITLE;$("sumTitle").innerHTML=TITLE;
 $("sTotW").textContent=W.length;$("sTotP").textContent=P.length*2;
-$("tips").style.gridTemplateColumns="repeat("+D.sounds.length+",minmax(0,1fr))";
+$("tips").style.gridTemplateColumns=D.sounds.length>2?"repeat(auto-fill,minmax(150px,1fr))":"repeat("+D.sounds.length+",minmax(0,1fr))";
 $("tips").innerHTML=D.sounds.map(x=>'<div><b class="ipa">/'+esc0(x.ipa)+'/</b>'+esc0(x.tip)+'</div>').join("");
 if(D.sounds.length>1)$("filter").innerHTML='<button data-f="all" aria-pressed="true">Tất cả</button>'+D.sounds.map(x=>'<button data-f="'+x.k+'" aria-pressed="false" class="ipa">/'+esc0(x.ipa)+'/</button>').join("");
 else $("filter").hidden=true;
@@ -412,7 +412,7 @@ $("bSay").addEventListener("click",()=>{
 /* 2. Nghe & chọn */
 let Q=null;
 function newQuiz(){
-  const K=D.pairKeys;const pool=P.map(p=>Math.random()<.5?{w:p[0],s:K[0]}:{w:p[2],s:K[1]}).sort(()=>Math.random()-.5);
+  const pool=P.map(p=>{const K=p[4]?[p[4],p[5]]:D.pairKeys;return Math.random()<.5?{w:p[0],s:K[0],k:K}:{w:p[2],s:K[1],k:K}}).sort(()=>Math.random()-.5);
   Q={items:pool,i:0,score:0,answered:false};drawQ();
 }
 function drawQ(){
@@ -423,7 +423,7 @@ function drawQ(){
     $("qAgain").addEventListener("click",newQuiz);return;
   }
   const it=Q.items[Q.i];Q.answered=false;
-  $("qBox").innerHTML='<p style="margin-top:0">Câu '+(Q.i+1)+'/'+Q.items.length+'. Bấm nghe, rồi chọn âm bạn nghe được.</p><button class="qplay" id="qPlay">Nghe từ</button><div class="qopts">'+Object.entries(D.quiz).map(([k,v])=>'<button data-s="'+k+'"><b class="ipa">/'+esc0(v[0])+'/</b>'+esc0(v[1])+'</button>').join("")+'</div><div class="res" id="qRes" aria-live="polite"></div>';
+  $("qBox").innerHTML='<p style="margin-top:0">Câu '+(Q.i+1)+'/'+Q.items.length+'. Bấm nghe, rồi chọn âm bạn nghe được.</p><button class="qplay" id="qPlay">Nghe từ</button><div class="qopts">'+Object.entries(D.quiz).filter(([k])=>it.k.includes(k)).map(([k,v])=>'<button data-s="'+k+'"><b class="ipa">/'+esc0(v[0])+'/</b>'+esc0(v[1])+'</button>').join("")+'</div><div class="res" id="qRes" aria-live="polite"></div>';
   $("qPlay").addEventListener("click",()=>say(it.w));
   $("qBox").querySelectorAll(".qopts button").forEach(b=>b.addEventListener("click",()=>{
     if(Q.answered)return;Q.answered=true;const right=b.dataset.s===it.s;if(right)Q.score++;

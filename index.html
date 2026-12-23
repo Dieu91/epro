@@ -90,6 +90,9 @@ main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
 .tag{display:inline-block;background:var(--soft);color:var(--main);border-radius:99px;padding:2px 12px;font-size:14px}
 .word{font-size:clamp(44px,14vw,64px);font-weight:800;line-height:1.1;margin:10px 0 2px}
 .ipaBig{font-size:22px;color:#5a5466}
+.ctip{margin:8px auto 0;max-width:34ch;font-size:14px;color:#5a6680}
+.tipsbox{margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.tipsbox summary{font-weight:600;cursor:pointer}.tipsbox .tips{margin:10px 0 0}
+.tips.rows{display:flex!important;flex-direction:column;gap:6px}.tips.rows div{display:flex;align-items:center;gap:12px;padding:8px 12px;font-size:14px;line-height:1.4}.tips.rows b{flex:0 0 58px;font-size:18px;text-align:center;background:#eef3fb;border-radius:10px;padding:4px 0}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
 .btns .main{background:var(--acc);color:#fff;font-weight:600;font-size:18px;min-height:58px}
 .btns .sec{background:var(--soft);color:var(--main);font-weight:600;font-size:18px;min-height:58px}
@@ -109,6 +112,7 @@ audio{width:100%;margin-top:8px}
   <div class="card">
     <div class="word" id="cWord"></div>
     <div class="ipaBig ipa" id="cIpa"></div>
+    <div class="ctip" id="cTip" hidden></div>
     <div class="btns">
       <button class="sec" id="bListen">Nghe mẫu</button>
       <button class="main" id="bSay">Đọc lại</button>
@@ -230,6 +234,8 @@ $("hTitle").innerHTML=TITLE;$("sumTitle").innerHTML=TITLE;
 $("sTotW").textContent=W.length;$("sTotP").textContent=P.length*2;
 $("tips").style.gridTemplateColumns=D.sounds.length>2?"repeat(auto-fill,minmax(150px,1fr))":"repeat("+D.sounds.length+",minmax(0,1fr))";
 $("tips").innerHTML=D.sounds.map(x=>'<div><b class="ipa">/'+esc0(x.ipa)+'/</b>'+esc0(x.tip)+'</div>').join("");
+const MANY=D.sounds.length>2;const TIP={};D.sounds.forEach(x=>TIP[x.k]=x);
+if(MANY){$("tips").classList.add("rows");const box=document.createElement("details");box.className="tipsbox";box.innerHTML="<summary>Cách đọc "+D.sounds.length+" âm (bấm để xem)</summary>";const tp=$("tips");tp.replaceWith(box);box.appendChild(tp)}
 if(D.sounds.length>1)$("filter").innerHTML='<button data-f="all" aria-pressed="true">Tất cả</button>'+D.sounds.map(x=>'<button data-f="'+x.k+'" aria-pressed="false" class="ipa">/'+esc0(x.ipa)+'/</button>').join("");
 else $("filter").hidden=true;
 if(D.pairNote){$("pNote").textContent=D.pairNote;$("pNote").hidden=false}
@@ -385,6 +391,7 @@ const list=()=>{if(F==="weak"){const L=weak();if(L.length)return L;F="all"}retur
 function card(){
   const L=list();idx=(idx+L.length)%L.length;const x=L[idx];
   $("cWord").textContent=x.w;$("cIpa").textContent="/"+x.i+"/";
+  if(MANY){const t=TIP[x.s];$("cTip").hidden=!t;if(t)$("cTip").textContent="Âm /"+t.ipa+"/: "+t.tip}
   $("cCount").innerHTML=(idx+1)+" / "+L.length+(S.words[x.w]?' <span class="done">✓</span>':"");
   $("cRes").textContent="";$("cRes").className="res";$("bMine").hidden=true;$("cScore").textContent="";
 }

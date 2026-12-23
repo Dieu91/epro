@@ -227,16 +227,16 @@ const AUD=D.audio||{};
 const W=D.words.map(([w,i,s])=>({w,i,s}));
 const P=D.pairs||[];
 const ALIAS=D.alias||{};
-const SN={};D.sounds.forEach(x=>SN[x.k]=x.ipa);
+const SN={};D.sounds.forEach(x=>SN[x.k]=x.ipa);const SL=x=>x.label?x.label:"/"+x.ipa+"/";
 const TITLE="Lesson "+N+": "+(D.title?esc0(D.title):D.sounds.map(x=>'<span class="ipa">/'+esc0(x.ipa)+'/</span>').join(" và "));
-document.title="E-pro Lesson "+N+": "+(D.title||D.sounds.map(x=>"/"+x.ipa+"/").join(" và "));
+document.title="E-pro Lesson "+N+": "+(D.title||D.sounds.map(SL).join(" và "));
 $("hTitle").innerHTML=TITLE;$("sumTitle").innerHTML=TITLE;
 $("sTotW").textContent=W.length;$("sTotP").textContent=P.length*2;
 $("tips").style.gridTemplateColumns=D.sounds.length>2?"repeat(auto-fill,minmax(150px,1fr))":"repeat("+D.sounds.length+",minmax(0,1fr))";
-$("tips").innerHTML=D.sounds.map(x=>'<div><b class="ipa">/'+esc0(x.ipa)+'/</b>'+esc0(x.tip)+'</div>').join("");
+$("tips").innerHTML=D.sounds.map(x=>'<div><b class="ipa">'+esc0(SL(x))+'</b>'+esc0(x.tip)+'</div>').join("");
 const MANY=D.sounds.length>2;const TIP={};D.sounds.forEach(x=>TIP[x.k]=x);
 if(MANY){$("tips").classList.add("rows");const box=document.createElement("details");box.className="tipsbox";box.innerHTML="<summary>Cách đọc "+D.sounds.length+" âm (bấm để xem)</summary>";const tp=$("tips");tp.replaceWith(box);box.appendChild(tp)}
-if(D.sounds.length>1)$("filter").innerHTML='<button data-f="all" aria-pressed="true">Tất cả</button>'+D.sounds.map(x=>'<button data-f="'+x.k+'" aria-pressed="false" class="ipa">/'+esc0(x.ipa)+'/</button>').join("");
+if(D.sounds.length>1)$("filter").innerHTML='<button data-f="all" aria-pressed="true">Tất cả</button>'+D.sounds.map(x=>'<button data-f="'+x.k+'" aria-pressed="false" class="ipa">'+esc0(SL(x))+'</button>').join("");
 else $("filter").hidden=true;
 if(D.pairNote){$("pNote").textContent=D.pairNote;$("pNote").hidden=false}
 const KEY="epro-l"+N;
@@ -391,7 +391,7 @@ const list=()=>{if(F==="weak"){const L=weak();if(L.length)return L;F="all"}retur
 function card(){
   const L=list();idx=(idx+L.length)%L.length;const x=L[idx];
   $("cWord").textContent=x.w;$("cIpa").textContent="/"+x.i+"/";
-  if(MANY){const t=TIP[x.s];$("cTip").hidden=!t;if(t)$("cTip").textContent="Âm /"+t.ipa+"/: "+t.tip}
+  if(MANY){const t=TIP[x.s];$("cTip").hidden=!t;if(t)$("cTip").textContent=(t.label?t.label:"Âm /"+t.ipa+"/")+": "+t.tip}
   $("cCount").innerHTML=(idx+1)+" / "+L.length+(S.words[x.w]?' <span class="done">✓</span>':"");
   $("cRes").textContent="";$("cRes").className="res";$("bMine").hidden=true;$("cScore").textContent="";
 }
@@ -469,7 +469,7 @@ function renderSum(){
   const avg=a=>Math.round(a.reduce((m,x)=>m+B[x.w],0)/a.length);
   const best=done.reduce((a,b)=>B[b.w]>B[a.w]?b:a);
   const col=n=>n>=80?"var(--ok)":n>=60?"#d98a00":"var(--bad)",tcol=n=>n>=80?"var(--ok)":n>=60?"#b26a00":"var(--bad)";
-  const bars=D.sounds.map(x=>[x.k,"/"+x.ipa+"/"]).map(([k,l])=>{const g=done.filter(x=>x.s===k);if(!g.length)return'<div class="bar"><span class="ipa">'+l+'</span><div class="tr"></div><em style="color:#5a6680">–</em></div>';const v=avg(g);return'<div class="bar"><span class="ipa">'+l+'</span><div class="tr"><i style="width:'+v+'%;background:'+col(v)+'"></i></div><em style="color:'+tcol(v)+'">'+v+'%</em></div>'}).join("");
+  const bars=D.sounds.map(x=>[x.k,SL(x)]).map(([k,l])=>{const g=done.filter(x=>x.s===k);if(!g.length)return'<div class="bar"><span class="ipa">'+l+'</span><div class="tr"></div><em style="color:#5a6680">–</em></div>';const v=avg(g);return'<div class="bar"><span class="ipa">'+l+'</span><div class="tr"><i style="width:'+v+'%;background:'+col(v)+'"></i></div><em style="color:'+tcol(v)+'">'+v+'%</em></div>'}).join("");
   const wk=weak().sort((a,b)=>B[a.w]-B[b.w]);
   const chips=wk.slice(0,6).map(x=>'<button class="'+(B[x.w]<60?"r":"y")+'" data-go="'+esc(x.w)+'">'+esc(x.w)+" "+B[x.w]+"%</button>").join("")+(wk.length>6?'<button class="m" data-more="1">+'+(wk.length-6)+' từ khác</button>':"");
   const all=avg(done);

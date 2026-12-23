@@ -169,10 +169,12 @@ summary{cursor:pointer;font-weight:600}
 #dev li{margin:4px 0}
 </style>
 <details>
-  <summary>Kiểm tra thiết bị (dùng khi thử nhúng vào GHL)</summary>
-  <ul id="dev"></ul>
-  <button class="sec" id="bMic" style="background:var(--soft);color:var(--main);font-weight:600">Thử xin quyền micro</button>
+  <summary>Kiểm tra micro</summary>
+  <p style="margin:8px 0">Nếu bấm "Đọc lại" mà máy không nghe thấy gì, bấm nút dưới đây và chọn "Cho phép" khi điện thoại hỏi.</p>
+  <ul id="dev" hidden></ul>
+  <button class="sec" id="bMic" style="background:var(--soft);color:var(--main);font-weight:600">Bật micro</button>
   <div id="micRes" style="margin-top:8px"></div>
+  <div id="lastPh" hidden style="margin-top:8px;font-size:13px;color:#5a5466"></div>
 </details>
 <p class="note" id="foot">Bản thử. Khi bấm "Đọc lại", trang ghi âm giọng bạn để bạn nghe lại, đồng thời dùng nhận dạng giọng nói có sẵn trên điện thoại để xem máy có nghe ra đúng từ hay không (chưa chấm từng âm như ELSA). Máy chấm từng âm sẽ được nối ở bước sau.</p>
 </main>
@@ -220,7 +222,7 @@ function listen(target,cb){
   r.onend=()=>{busy=false;if(!done)cb({err:"no-speech"})};
   try{r.start()}catch(e){busy=false;cb({err:"start"})}
 }
-function errText(e){return({nosr:"Trình duyệt này chưa hỗ trợ nhận dạng giọng nói. Hãy thử Chrome (Android) hoặc Safari (iPhone).","not-allowed":"Micro chưa được cho phép. Nếu trang nằm trong khóa học GHL, mã nhúng cần có allow=\"microphone\".","service-not-allowed":"Điện thoại chưa bật nhận dạng giọng nói (iPhone: bật Siri/Đọc chính tả).","no-speech":"Máy chưa nghe thấy gì, thử nói to và gần điện thoại hơn.","audio-capture":"Không tìm thấy micro.",server:"Máy chấm đang gặp lỗi, thử lại sau ít phút.",network:"Không kết nối được máy chấm. Kiểm tra mạng rồi thử lại.",network:"Cần kết nối mạng để máy nghe."})[e]||("Có lỗi: "+e)}
+function errText(e){return({nosr:"Trình duyệt này chưa hỗ trợ nhận dạng giọng nói. Hãy thử Chrome (Android) hoặc Safari (iPhone).","not-allowed":"Micro chưa được cho phép. Nếu trang nằm trong khóa học GHL, mã nhúng cần có allow=\"microphone\".","service-not-allowed":"Điện thoại chưa bật nhận dạng giọng nói (iPhone: bật Siri/Đọc chính tả).","no-speech":"Máy chưa nghe thấy gì, thử nói to và gần điện thoại hơn.","audio-capture":"Không tìm thấy micro.",cap:"Hôm nay bạn đã luyện rất nhiều rồi! Mai mình luyện tiếp nhé.",server:"Máy chấm đang gặp lỗi, thử lại sau ít phút.",network:"Không kết nối được máy chấm. Kiểm tra mạng rồi thử lại.",network:"Cần kết nối mạng để máy nghe."})[e]||("Có lỗi: "+e)}
 
 /* Đọc lại: ghi âm giọng người học, đồng thời cho máy nghe */
 const mine=new Audio();let active=false;
@@ -251,6 +253,7 @@ function playMine(url){mine.pause();mine.src=url;mine.play().catch(()=>{})}
 const IPA_RE=/tʃ|dʒ|eɪ|aɪ|ɔɪ|aʊ|əʊ|ɪə|eə|ʊə|[^ˈˌ.\s]ː?/g;
 const ipaTokens=ipa=>ipa.match(IPA_RE)||[];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+let stopNow=null;
 async function recordAuto(status){
   const AC=window.AudioContext||window.webkitAudioContext,ctx=AC?new AC():null;
   let stream;
@@ -260,14 +263,14 @@ async function recordAuto(status){
   const stopped=new Promise(r=>rec.onstop=r);rec.start();status();
   let an=null,data=null;
   if(ctx){try{await ctx.resume()}catch(e){}an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);data=new Float32Array(an.fftSize)}
-  const t0=performance.now();let spoke=false,last=0,floor=null;
+  const t0=performance.now();let spoke=false,last=0,floor=null,force=false;stopNow=()=>{force=true};
   await new Promise(res=>{const tick=()=>{const t=performance.now()-t0;
     if(an&&ctx.state==="running"){an.getFloatTimeDomainData(data);let q=0;for(const v of data)q+=v*v;const rms=Math.sqrt(q/data.length);
       if(t<300)floor=floor==null?rms:Math.min(floor,rms);
       if(t>=300&&rms>Math.max(.015,(floor||0)*3)){spoke=true;last=t}}
-    if(t>4500||(spoke&&t-last>700)||(!spoke&&t>4000))return res();
+    if(force||t>4000||(spoke&&t-last>600)||(!spoke&&t>3000))return res();
     setTimeout(tick,50)};tick()});
-  rec.stop();await stopped;stream.getTracks().forEach(x=>x.stop());if(ctx&&ctx.close)ctx.close();
+  stopNow=null;rec.stop();await stopped;stream.getTracks().forEach(x=>x.stop());if(ctx&&ctx.close)ctx.close();
   return new Blob(ch,{type:rec.mimeType||"audio/mp4"});
 }
 async function toWav(blob){
@@ -290,8 +293,12 @@ async function toWav(blob){
   for(let i=0;i<x.length;i++){const q=Math.max(-1,Math.min(1,x[i]));v.setInt16(44+i*2,q<0?q*32768:q*32767,true)}
   return new Blob([buf],{type:"audio/wav"});
 }
+const DAY_CAP=200;
+function useQuota(){const d=new Date(),k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();S.day=S.day&&S.day.k===k?S.day:{k,n:0};if(S.day.n>=DAY_CAP)return false;S.day.n++;save();return true}
 async function readScore(target,ipa,status,done){
-  if(active)return;active=true;
+  if(active){if(stopNow)stopNow();return}
+  if(!useQuota()){done({err:"cap"});return}
+  active=true;
   const fin=o=>{active=false;done(o)};
   let blob;
   try{blob=await recordAuto(status)}catch(e){fin(e&&e.err?e:{err:"audio-capture"});return}
@@ -308,6 +315,7 @@ async function readScore(target,ipa,status,done){
     const raw=words.length===1?ws[0].s:(pa.PronScore!=null?pa.PronScore:pa.AccuracyScore);
     if(raw==null){fin({url,err:"server"});return}
     const toks=ipaTokens(ipa),az=ws.flatMap(x=>x.ph);
+    LAST={w:target,toks:toks.join(" "),az:words.flatMap(w=>(w.Phonemes||[]).map(q=>q.Phoneme||"?")).join(" ")};showLast();
     fin({url,score:Math.round(raw),phon:toks.length&&toks.length===az.length?toks.map((t,i)=>({t,s:az[i]})):null});
   }catch(e){fin({url,err:"network"})}
 }
@@ -317,8 +325,10 @@ function scoreView(o){
   if(o.phon){const w=o.phon.reduce((a,b)=>b.s<a.s?b:a);if(w.s<60)msg+=" Chú ý âm /"+w.t+"/."}
   return{c,msg};
 }
-const ipaHtml=(o,ipa)=>o.phon?"/"+o.phon.map(p=>'<span class="'+(p.s>=80?"pg":p.s>=60?"py":"pr")+'">'+esc(p.t)+"</span>").join("")+"/":"/"+esc(ipa)+"/";
-const IPA_OF={};
+const cls=n=>n>=80?"pg":n>=60?"py":"pr";
+const ipaHtml=(o,ipa)=>o.phon?"/"+o.phon.map(p=>'<span class="'+cls(p.s)+'">'+esc(p.t)+"</span>").join("")+"/":'/<span class="'+cls(o.score)+'">'+esc(ipa)+"</span>/";
+const IPA_OF={};let LAST=null;
+function showLast(){const e=document.getElementById("lastPh");if(e&&LAST)e.textContent="Lần chấm gần nhất \""+LAST.w+"\": trang ghi "+LAST.toks+" | máy chấm trả về "+(LAST.az||"(không có tên âm)");}
 
 
 /* Tabs */
@@ -346,7 +356,7 @@ let myUrl=null;
 $("bMine").addEventListener("click",()=>myUrl&&playMine(myUrl));
 $("bSay").addEventListener("click",()=>{
   const x=list()[idx],r=$("cRes"),b=$("bSay");
-  const status=()=>{r.className="res";r.textContent="Đang nghe… mời bạn đọc \""+x.w+"\"";b.textContent="Đang nghe…";$("cScore").textContent="";$("cIpa").textContent="/"+x.i+"/"};
+  const status=()=>{r.className="res";r.textContent="";b.textContent="Đang nghe… (bấm để dừng)";$("cScore").textContent="";$("cIpa").textContent="/"+x.i+"/"};
   const fin=o=>{
     b.textContent="Đọc lại";myUrl=o.url;$("bMine").hidden=!o.url;
     if(o.score!=null){
@@ -405,6 +415,7 @@ const pUrl={};
 
 /* Kiểm tra thiết bị */
 const inFrame=window.self!==window.top;
+const DEBUG=/kiemtra/.test(location.search);
 $("dev").innerHTML=[
   ["Đang chạy bên trong khung nhúng (iframe)",inFrame],
   ["Âm mẫu (file có sẵn)",Object.keys(AUD).length+" từ"],
@@ -413,11 +424,12 @@ $("dev").innerHTML=[
   ["Ghi âm (MediaRecorder)",("MediaRecorder"in window)&&!!navigator.mediaDevices]
 ].map(([t,v])=>"<li>"+t+": <b>"+(typeof v==="string"?v:(v?"có":"không"))+"</b></li>").join("");
 $("bMic").addEventListener("click",async()=>{
-  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());$("micRes").innerHTML='<b style="color:var(--ok)">Micro dùng được.</b>'}
-  catch(e){$("micRes").innerHTML='<b style="color:var(--bad)">Micro bị chặn ('+e.name+').</b> '+(inFrame?"Kiểm tra mã nhúng có allow=\"microphone\".":"")}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());$("micRes").innerHTML='<b style="color:var(--ok)">Micro đã sẵn sàng. Bạn quay lên bấm "Đọc lại" nhé.</b>'}
+  catch(e){$("micRes").innerHTML='<b style="color:var(--bad)">Chưa bật được micro.</b> Vào Cài đặt của điện thoại, cho phép trình duyệt dùng micro rồi tải lại trang.'+(DEBUG?' ('+e.name+')':'')}
 });
 
-if(SCORE_URL)$("foot").textContent="Khi bấm \"Đọc lại\", trang ghi âm giọng bạn rồi gửi tới máy chấm phát âm (Microsoft Azure) để chấm điểm từng âm theo giọng Anh chuẩn. Âm xanh là đúng, vàng là gần đúng, đỏ là cần sửa.";
+if(SCORE_URL)$("foot").textContent="Khi bấm \"Đọc lại\", trang sẽ ghi âm giọng bạn để chấm điểm theo giọng chuẩn. Âm xanh là đúng, vàng là gần đúng, đỏ là cần sửa.";
+if(DEBUG){$("dev").hidden=false;$("lastPh").hidden=false;document.querySelector("details").open=true}
 stats();card();
 }
 </script>

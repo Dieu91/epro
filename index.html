@@ -164,6 +164,39 @@ audio{width:100%;margin-top:8px}
 </section>
 
 <style>
+.sum{margin-top:28px;background:var(--main);border-radius:26px;padding:18px 16px 16px}
+.sum .hd{display:flex;justify-content:space-between;align-items:center;color:#dbe6ff;font-size:14px}
+.sum .hd svg{height:30px;width:auto}
+.sum .in{margin-top:14px;background:#fff;border-radius:20px;padding:18px 16px}
+.sum .k{margin:0;font-size:13px;color:#5a6680}
+.sum .t{margin:2px 0 0;font-size:22px;font-weight:800;line-height:1.15}
+.sum .row{display:flex;align-items:center;gap:16px;margin-top:16px}
+.ring{--p:0;width:112px;height:112px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),#e4ecf8 0)}
+.ring>div{width:88px;height:88px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
+.ring b{display:block;font-size:28px;line-height:1;color:var(--main)}.ring span{display:block;margin-top:2px;font-size:11px;line-height:1.2;color:#5a6680}
+.facts p{margin:0 0 4px;font-size:15px}.facts b{font-size:20px}.facts .best{color:var(--ok)}
+.sum h4{margin:18px 0 8px;font-size:15px}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:15px;margin-bottom:8px}
+.bar .tr{height:12px;background:#e4ecf8;border-radius:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:12px}
+.bar em{font-style:normal;font-weight:600;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:4px 12px;border-radius:99px;font-size:14px;font-weight:600}
+.chips .r{background:#fdecec;color:var(--bad)}.chips .m{background:#eef1f6;color:#5a6680}.chips .y{background:#fdf1dc;color:#8a5300}
+.again{width:100%;margin-top:14px;background:var(--soft);color:var(--main);font-weight:600}
+.sum .ft{margin:14px 0 0;text-align:center;font-size:13px;color:#5a6680}.sum .ft b{color:var(--acc)}
+.empty{margin:14px 0 4px;color:#5a6680;font-size:15px}
+</style>
+<section class="sum" id="sum" aria-label="Kết quả luyện tập">
+  <div class="hd"><span id="sumLogo"></span><span id="sumDate"></span></div>
+  <div class="in">
+    <p class="k">E-pro · Khóa phát âm chuẩn quốc tế</p>
+    <p class="t">Lesson 1: <span class="ipa">/ɑː/</span> và <span class="ipa">/ʌ/</span></p>
+    <div id="sumBody"></div>
+    <p class="ft">Luyện phát âm cùng <b>Eflita</b></p>
+  </div>
+</section>
+
+<style>
 details{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px}
 summary{cursor:pointer;font-weight:600}
 #dev li{margin:4px 0}
@@ -199,7 +232,7 @@ const $=id=>document.getElementById(id);
 let S={words:{},pairs:{},quiz:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem("epro-l1")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("epro-l1",JSON.stringify(S))}catch(e){}stats()};
-function stats(){$("sWords").textContent=W.filter(x=>S.words[x.w]).length;const B=S.best||{},v=W.map(x=>B[x.w]).filter(n=>n!=null);$("sAvgBox").hidden=!v.length;$("sAvg").textContent=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length)+"%":"–";$("sPairs").textContent=Object.keys(S.pairs).length;$("sQuiz").textContent=S.quiz==null?"–":S.quiz+"/10"}
+function stats(){renderSum();$("sWords").textContent=W.filter(x=>S.words[x.w]).length;const B=S.best||{},v=W.map(x=>B[x.w]).filter(n=>n!=null);$("sAvgBox").hidden=!v.length;$("sAvg").textContent=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length)+"%":"–";$("sPairs").textContent=Object.keys(S.pairs).length;$("sQuiz").textContent=S.quiz==null?"–":S.quiz+"/10"}
 
 /* Giọng đọc mẫu */
 let voice=null;
@@ -340,7 +373,8 @@ document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",
 
 /* 1. Từ vựng */
 let F="all",idx=0;
-const list=()=>F==="all"?W:W.filter(x=>x.s===F);
+const weak=()=>W.filter(x=>(S.best||{})[x.w]!=null&&S.best[x.w]<80);
+const list=()=>{if(F==="weak"){const L=weak();if(L.length)return L;F="all"}return F==="all"?W:W.filter(x=>x.s===F)};
 function card(){
   const L=list();idx=(idx+L.length)%L.length;const x=L[idx];
   $("cWord").textContent=x.w;$("cIpa").textContent="/"+x.i+"/";
@@ -412,6 +446,33 @@ $("pList").addEventListener("click",e=>{
   if(SCORE_URL)readScore(w,IPA_OF[w],status,fin);else readBack(w,status,fin);
 });
 const pUrl={};
+
+/* Kết quả luyện tập */
+function renderSum(){
+  const B=S.best||{},done=W.filter(x=>B[x.w]!=null),pass=done.filter(x=>B[x.w]>=80);
+  const d=new Date();$("sumDate").textContent=String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();
+  if(!done.length){$("sumBody").innerHTML='<p class="empty">Bạn chưa có kết quả. Bấm "Đọc lại" ở từng từ để bắt đầu luyện nhé.</p>';return}
+  const avg=a=>Math.round(a.reduce((m,x)=>m+B[x.w],0)/a.length);
+  const best=done.reduce((a,b)=>B[b.w]>B[a.w]?b:a);
+  const col=n=>n>=80?"var(--ok)":n>=60?"#d98a00":"var(--bad)",tcol=n=>n>=80?"var(--ok)":n>=60?"#b26a00":"var(--bad)";
+  const bars=[["a","/ɑː/"],["u","/ʌ/"]].map(([k,l])=>{const g=done.filter(x=>x.s===k);if(!g.length)return'<div class="bar"><span class="ipa">'+l+'</span><div class="tr"></div><em style="color:#5a6680">–</em></div>';const v=avg(g);return'<div class="bar"><span class="ipa">'+l+'</span><div class="tr"><i style="width:'+v+'%;background:'+col(v)+'"></i></div><em style="color:'+tcol(v)+'">'+v+'%</em></div>'}).join("");
+  const wk=weak().sort((a,b)=>B[a.w]-B[b.w]);
+  const chips=wk.slice(0,6).map(x=>'<button class="'+(B[x.w]<60?"r":"y")+'" data-go="'+esc(x.w)+'">'+esc(x.w)+" "+B[x.w]+"%</button>").join("")+(wk.length>6?'<button class="m" data-more="1">+'+(wk.length-6)+' từ khác</button>':"");
+  const all=avg(done);
+  $("sumBody").innerHTML='<div class="row"><div class="ring" style="--p:'+all+'"><div><div><b>'+all+'%</b><span>trung bình</span></div></div></div>'
+   +'<div class="facts"><p>Đã luyện <b>'+done.length+'</b>/'+W.length+' từ</p><p>Đạt <b>'+pass.length+'</b> từ</p><p class="best">Tốt nhất: <b>'+esc(best.w)+" "+B[best.w]+'%</b></p></div></div>'
+   +'<h4>Theo từng âm</h4>'+bars
+   +(wk.length?'<h4>Từ cần luyện thêm</h4><div class="chips">'+chips+'</div><button class="again" id="bAgain">Luyện lại '+wk.length+' từ chưa đạt</button>':'');
+}
+$("sumBody").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  let w=null;if(b.id==="bAgain"||b.dataset.more){F="weak"}else if(b.dataset.go){w=b.dataset.go;F="all"}else return;
+  document.querySelectorAll(".filter button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===F));
+  document.querySelector('.tabs button[data-t="learn"]').click();
+  idx=w?list().findIndex(x=>x.w===w):0;card();
+  document.querySelector(".card").scrollIntoView({behavior:"smooth",block:"center"});
+});
+{const lg=document.querySelector("header .logo");if(lg){const c=lg.cloneNode(true);c.removeAttribute("class");$("sumLogo").appendChild(c)}}
 
 /* Kiểm tra thiết bị */
 const inFrame=window.self!==window.top;

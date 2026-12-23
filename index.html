@@ -135,6 +135,7 @@ audio{width:100%;margin-top:8px}
 .qopts button{background:var(--soft);color:var(--ink);font-size:15px;min-height:72px;line-height:1.3}
 .qopts b{display:block;font-size:24px;color:var(--main)}
 .qopts button.right{background:var(--ok);color:#fff}.qopts button.right b{color:#fff}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.qnav button{flex:1;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600;min-height:48px}.qnav button:disabled{opacity:.4}
 .qopts button.wrong{background:var(--bad);color:#fff}.qopts button.wrong b{color:#fff}
 .qprog{height:8px;background:var(--soft);border-radius:8px;margin-bottom:14px;overflow:hidden}
 .qprog i{display:block;height:100%;background:var(--acc);width:0}
@@ -423,20 +424,25 @@ function newQuiz(){
   Q={items:pool,i:0,score:0,answered:false};drawQ();
 }
 function drawQ(){
-  $("qBar").style.width=(Q.i/Q.items.length*100)+"%";
+  $("qBar").style.width=(Q.items.filter(x=>x.ans).length/Q.items.length*100)+"%";
   if(Q.i>=Q.items.length){
     S.quiz=Q.score+"/"+Q.items.length;save();
-    $("qBox").innerHTML='<div class="word">'+Q.score+'/'+Q.items.length+'</div><p>'+(Q.score>=Math.ceil(Q.items.length*.8)?"Rất tốt! Bạn đã phân biệt khá chắc hai âm.":"Nghe lại các cặp từ ở phần 3 rồi làm lại nhé.")+'</p><button class="qplay" id="qAgain">Làm lại</button>';
-    $("qAgain").addEventListener("click",newQuiz);return;
+    $("qBox").innerHTML='<div class="word">'+Q.score+'/'+Q.items.length+'</div><p>'+(Q.score>=Math.ceil(Q.items.length*.8)?"Rất tốt! Bạn đã phân biệt khá chắc hai âm.":"Nghe lại các cặp từ ở phần 3 rồi làm lại nhé.")+'</p><button class="qplay" id="qAgain">Làm lại</button><div class="qnav"><button id="qBack">← Xem lại các câu</button></div>';
+    $("qAgain").addEventListener("click",newQuiz);$("qBack").addEventListener("click",()=>{Q.i=Q.items.length-1;drawQ()});return;
   }
-  const it=Q.items[Q.i];Q.answered=false;
-  $("qBox").innerHTML='<p style="margin-top:0">Câu '+(Q.i+1)+'/'+Q.items.length+'. Bấm nghe, rồi chọn âm bạn nghe được.</p><button class="qplay" id="qPlay">Nghe từ</button><div class="qopts">'+Object.entries(D.quiz).filter(([k])=>it.k.includes(k)).map(([k,v])=>'<button data-s="'+k+'"><b class="ipa">/'+esc0(v[0])+'/</b>'+esc0(v[1])+'</button>').join("")+'</div><div class="res" id="qRes" aria-live="polite"></div>';
-  $("qPlay").addEventListener("click",()=>say(it.w));
-  $("qBox").querySelectorAll(".qopts button").forEach(b=>b.addEventListener("click",()=>{
-    if(Q.answered)return;Q.answered=true;const right=b.dataset.s===it.s;if(right)Q.score++;
+  const it=Q.items[Q.i];
+  $("qBox").innerHTML='<p style="margin-top:0">Câu '+(Q.i+1)+'/'+Q.items.length+'. Bấm nghe, rồi chọn âm bạn nghe được.</p><button class="qplay" id="qPlay">Nghe từ</button><div class="qopts">'+Object.entries(D.quiz).filter(([k])=>it.k.includes(k)).map(([k,v])=>'<button data-s="'+k+'"><b class="ipa">/'+esc0(v[0])+'/</b>'+esc0(v[1])+'</button>').join("")+'</div><div class="res" id="qRes" aria-live="polite"></div><div class="qnav"><button id="qPrev"'+(Q.i?'':' disabled')+'>← Câu trước</button><button id="qNext"'+(it.ans?'':' disabled')+'>'+(Q.i+1<Q.items.length?'Câu sau →':'Xem kết quả →')+'</button></div>';
+  const show=()=>{const right=it.ans===it.s,b=$("qBox").querySelector('[data-s="'+it.ans+'"]');
     b.classList.add(right?"right":"wrong");if(!right)$("qBox").querySelector('[data-s="'+it.s+'"]').classList.add("right");
-    $("qRes").className="res "+(right?"ok":"bad");$("qRes").textContent=(right?"Đúng! ":"Chưa đúng. ")+"Từ vừa nghe là \""+it.w+"\".";
-    setTimeout(()=>{Q.i++;drawQ()},1600);
+    $("qRes").className="res "+(right?"ok":"bad");$("qRes").textContent=(right?"Đúng! ":"Chưa đúng. ")+"Từ vừa nghe là \""+it.w+"\".";$("qNext").disabled=false};
+  if(it.ans)show();
+  $("qPlay").addEventListener("click",()=>say(it.w));
+  $("qPrev").addEventListener("click",()=>{clearTimeout(Q.t);if(Q.i>0){Q.i--;drawQ()}});
+  $("qNext").addEventListener("click",()=>{clearTimeout(Q.t);if(it.ans){Q.i++;drawQ()}});
+  $("qBox").querySelectorAll(".qopts button").forEach(b=>b.addEventListener("click",()=>{
+    if(it.ans)return;it.ans=b.dataset.s;if(it.ans===it.s)Q.score++;show();
+    $("qBar").style.width=(Q.items.filter(x=>x.ans).length/Q.items.length*100)+"%";
+    const i0=Q.i;Q.t=setTimeout(()=>{if(Q.i===i0){Q.i++;drawQ()}},1600);
   }));
 }
 

@@ -62,7 +62,7 @@ header p{margin:8px 0 0;opacity:.9;max-width:60ch}
 </svg>
   <h1 id="hTitle">E-pro</h1>
   <p>Luyện ngay trên trang: nghe mẫu, đọc cho máy nghe, ghi âm để tự so sánh.</p>
-  <div class="stats"><div>Đọc tốt <b id="sWords">0</b>/<span id="sTotW">0</span> từ</div><div id="sAvgBox" hidden>Điểm TB <b id="sAvg">–</b></div><div>Nghe chọn <b id="sQuiz">–</b></div><div>Cặp từ <b id="sPairs">0</b>/<span id="sTotP">0</span></div></div>
+  <div class="stats"><div>Đọc tốt <b id="sWords">0</b>/<span id="sTotW">0</span> <span class="unitW">từ</span></div><div id="sAvgBox" hidden>Điểm TB <b id="sAvg">–</b></div><div>Nghe chọn <b id="sQuiz">–</b></div><div>Cặp từ <b id="sPairs">0</b>/<span id="sTotP">0</span></div></div>
 </header>
 
 <style>
@@ -89,7 +89,7 @@ main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
 .filter button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 16px;text-align:center}
 .tag{display:inline-block;background:var(--soft);color:var(--main);border-radius:99px;padding:2px 12px;font-size:14px}
-.word{font-size:clamp(44px,14vw,64px);font-weight:800;line-height:1.1;margin:10px 0 2px}
+.word{font-size:clamp(44px,14vw,64px);font-weight:800;line-height:1.1;margin:10px 0 2px}.word.sent{font-size:clamp(24px,7vw,34px);line-height:1.25}
 .ipaBig{font-size:22px;color:#5a5466}
 .ctip{margin:8px auto 0;max-width:34ch;font-size:14px;color:#5a6680}
 .tipsbox{margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.tipsbox summary{font-weight:600;cursor:pointer}.tipsbox .tips{margin:10px 0 0}
@@ -160,7 +160,7 @@ audio{width:100%;margin-top:8px}
 </style>
 <section id="pairs" hidden>
   <p class="pnote" id="pNote" hidden></p>
-  <p style="margin-top:0">Mỗi cặp chỉ khác nhau một âm. Bấm "Đọc lại" và đọc từng từ, máy nghe ra đúng từ thì từ đó chuyển màu xanh.</p>
+  <p style="margin-top:0" id="pIntro">Mỗi cặp chỉ khác nhau một âm. Bấm "Đọc lại" và đọc từng từ, máy nghe ra đúng từ thì từ đó chuyển màu xanh.</p>
   <div id="pList"></div>
 </section>
 
@@ -236,7 +236,7 @@ $("hTitle").innerHTML=TITLE;$("sumTitle").innerHTML=TITLE;
 $("sTotW").textContent=W.length;$("sTotP").textContent=P.length*2;
 $("tips").style.gridTemplateColumns=D.sounds.length>2?"repeat(auto-fill,minmax(150px,1fr))":"repeat("+D.sounds.length+",minmax(0,1fr))";
 $("tips").innerHTML=D.sounds.map(x=>'<div><b class="ipa">'+esc0(SL(x))+'</b>'+esc0(x.tip)+'</div>').join("");
-const MANY=D.sounds.length>2;const TIP={};D.sounds.forEach(x=>TIP[x.k]=x);
+const UNIT=D.unit||"từ";document.querySelectorAll(".unitW").forEach(e=>e.textContent=UNIT);if(D.pairsIntro)$("pIntro").textContent=D.pairsIntro;const MANY=D.sounds.length>2;const TIP={};D.sounds.forEach(x=>TIP[x.k]=x);
 if(MANY){$("tips").classList.add("rows");const box=document.createElement("details");box.className="tipsbox";box.innerHTML="<summary>"+(D.tipsTitle?esc0(D.tipsTitle):"Cách đọc "+D.sounds.length+" âm")+" (bấm để xem)</summary>";const tp=$("tips");tp.replaceWith(box);box.appendChild(tp)}
 if(D.sounds.length>1)$("filter").innerHTML='<button data-f="all" aria-pressed="true">Tất cả</button>'+D.sounds.map(x=>'<button data-f="'+x.k+'" aria-pressed="false" class="ipa">'+esc0(SL(x))+'</button>').join("");
 else $("filter").hidden=true;
@@ -316,7 +316,7 @@ async function recordAuto(status){
     if(an&&ctx.state==="running"){an.getFloatTimeDomainData(data);let q=0;for(const v of data)q+=v*v;const rms=Math.sqrt(q/data.length);
       if(t<300)floor=floor==null?rms:Math.min(floor,rms);
       if(t>=300&&rms>Math.max(.015,(floor||0)*3)){spoke=true;last=t}}
-    if(force||t>4000||(spoke&&t-last>600)||(!spoke&&t>3000))return res();
+    if(force||t>(D.maxSec||4)*1000||(spoke&&t-last>(D.silenceMs||600))||(!spoke&&t>3000))return res();
     setTimeout(tick,50)};tick()});
   stopNow=null;rec.stop();await stopped;stream.getTracks().forEach(x=>x.stop());if(ctx&&ctx.close)ctx.close();
   return new Blob(ch,{type:rec.mimeType||"audio/mp4"});
@@ -364,17 +364,20 @@ async function readScore(target,ipa,status,done){
     if(raw==null){fin({url,err:"server"});return}
     const toks=ipaTokens(ipa),az=ws.flatMap(x=>x.ph);
     LAST={w:target,toks:toks.join(" "),az:words.flatMap(w=>(w.Phonemes||[]).map(q=>q.Phoneme||"?")).join(" ")};showLast();
-    fin({url,score:Math.round(raw),phon:toks.length&&toks.length===az.length?toks.map((t,i)=>({t,s:az[i]})):null});
+    const wds=words.map((w,i)=>({w:w.Word,s:ws[i].s}));
+    fin({url,score:Math.round(raw),wds,phon:toks.length&&toks.length===az.length?toks.map((t,i)=>({t,s:az[i]})):null});
   }catch(e){fin({url,err:"network"})}
 }
 function scoreView(o){
   const s=o.score,c=s>=80?"ok":s>=60?"mid":"bad";
   let msg=s>=80?"Tốt lắm!":s>=60?"Khá rồi, đọc lại để rõ hơn nhé.":"Chưa đúng, nghe mẫu rồi đọc lại nhé.";
-  if(o.phon){const w=o.phon.reduce((a,b)=>b.s<a.s?b:a);if(w.s<60)msg+=" Chú ý âm /"+w.t+"/."}
+  if(o.wds&&o.wds.length>1){const w=o.wds.reduce((a,b)=>b.s<a.s?b:a);if(w.s<60)msg+=" Chú ý từ \""+w.w+"\"."}
+  else if(o.phon){const w=o.phon.reduce((a,b)=>b.s<a.s?b:a);if(w.s<60)msg+=" Chú ý âm /"+w.t+"/."}
   return{c,msg};
 }
 const cls=n=>n>=80?"pg":n>=60?"py":"pr";
 const ipaHtml=(o,ipa)=>o.phon?"/"+o.phon.map(p=>'<span class="'+cls(p.s)+'">'+esc(p.t)+"</span>").join("")+"/":'/<span class="'+cls(o.score)+'">'+esc(ipa)+"</span>/";
+const sentHtml=(t,o)=>{const tk=t.split(/\s+/);if(!o.wds||o.wds.length!==tk.length)return '<span class="'+cls(o.score)+'">'+esc(t)+'</span>';return tk.map((w,i)=>'<span class="'+cls(o.wds[i].s)+'">'+esc(w)+'</span>').join(' ')};
 const IPA_OF={};let LAST=null;
 function showLast(){const e=document.getElementById("lastPh");if(e&&LAST)e.textContent="Lần chấm gần nhất \""+LAST.w+"\": trang ghi "+LAST.toks+" | máy chấm trả về "+(LAST.az||"(không có tên âm)");}
 
@@ -392,7 +395,7 @@ const weak=()=>W.filter(x=>(S.best||{})[x.w]!=null&&S.best[x.w]<80);
 const list=()=>{if(F==="weak"){const L=weak();if(L.length)return L;F="all"}return F==="all"?W:W.filter(x=>x.s===F)};
 function card(){
   const L=list();idx=(idx+L.length)%L.length;const x=L[idx];
-  $("cWord").textContent=x.w;$("cIpa").textContent="/"+x.i+"/";
+  $("cWord").textContent=x.w;$("cWord").classList.toggle("sent",/\s/.test(x.w));$("cIpa").textContent="/"+x.i+"/";
   if(MANY){const t=TIP[x.s];$("cTip").hidden=!t;if(t)$("cTip").textContent=(t.label?t.label:"Âm /"+t.ipa+"/")+": "+t.tip}
   $("cCount").innerHTML=(idx+1)+" / "+L.length+(S.words[x.w]?' <span class="done">✓</span>':"");
   $("cRes").textContent="";$("cRes").className="res";$("bMine").hidden=true;$("cScore").textContent="";
@@ -411,7 +414,7 @@ $("bSay").addEventListener("click",()=>{
     b.textContent="Đọc lại";myUrl=o.url;$("bMine").hidden=!o.url;
     if(o.score!=null){
       S.best=S.best||{};S.best[x.w]=Math.max(S.best[x.w]||0,o.score);if(o.score>=80)S.words[x.w]=1;save();updCount();
-      const v=scoreView(o);$("cScore").className="score "+v.c;$("cScore").textContent=o.score+"%";$("cIpa").innerHTML=ipaHtml(o,x.i);r.className="res "+v.c;r.textContent=v.msg;return}
+      const v=scoreView(o);$("cScore").className="score "+v.c;$("cScore").textContent=o.score+"%";$("cIpa").innerHTML=ipaHtml(o,x.i);if(/\s/.test(x.w))$("cWord").innerHTML=sentHtml(x.w,o);r.className="res "+v.c;r.textContent=v.msg;return}
     if(o.ok){S.words[x.w]=1;save();updCount()}
     const [c,t]=verdict(o,x.w);r.className="res "+c;r.textContent=t;
   };
@@ -432,7 +435,7 @@ function drawQ(){
     $("qAgain").addEventListener("click",newQuiz);$("qBack").addEventListener("click",()=>{Q.i=Q.items.length-1;drawQ()});return;
   }
   const it=Q.items[Q.i];
-  $("qBox").innerHTML='<p style="margin-top:0">Câu '+(Q.i+1)+'/'+Q.items.length+'. '+(D.quizPrompt?esc0(D.quizPrompt):'Bấm nghe, rồi chọn âm bạn nghe được.')+'</p><button class="qplay" id="qPlay">Nghe từ</button><div class="qopts">'+Object.entries(D.quiz).filter(([k])=>it.k.includes(k)).map(([k,v])=>'<button data-s="'+k+'"><b class="ipa">'+(v[2]?esc0(v[2]):'/'+esc0(v[0])+'/')+'</b>'+esc0(v[1])+'</button>').join("")+'</div><div class="res" id="qRes" aria-live="polite"></div><div class="qnav"><button id="qPrev"'+(Q.i?'':' disabled')+'>← Câu trước</button><button id="qNext"'+(it.ans?'':' disabled')+'>'+(Q.i+1<Q.items.length?'Câu sau →':'Xem kết quả →')+'</button></div>';
+  $("qBox").innerHTML='<p style="margin-top:0">Câu '+(Q.i+1)+'/'+Q.items.length+'. '+(D.quizPrompt?esc0(D.quizPrompt):'Bấm nghe, rồi chọn âm bạn nghe được.')+'</p><button class="qplay" id="qPlay">Nghe '+UNIT+'</button><div class="qopts">'+Object.entries(D.quiz).filter(([k])=>it.k.includes(k)).map(([k,v])=>'<button data-s="'+k+'"><b class="ipa">'+(v[2]?esc0(v[2]):'/'+esc0(v[0])+'/')+'</b>'+esc0(v[1])+'</button>').join("")+'</div><div class="res" id="qRes" aria-live="polite"></div><div class="qnav"><button id="qPrev"'+(Q.i?'':' disabled')+'>← Câu trước</button><button id="qNext"'+(it.ans?'':' disabled')+'>'+(Q.i+1<Q.items.length?'Câu sau →':'Xem kết quả →')+'</button></div>';
   const show=()=>{const right=it.ans===it.s,b=$("qBox").querySelector('[data-s="'+it.ans+'"]');
     b.classList.add(right?"right":"wrong");if(!right)$("qBox").querySelector('[data-s="'+it.s+'"]').classList.add("right");
     $("qRes").className="res "+(right?"ok":"bad");$("qRes").textContent=(right?"Đúng! ":"Chưa đúng. ")+"Từ vừa nghe là \""+it.w+"\".";$("qNext").disabled=false};
@@ -481,7 +484,7 @@ function renderSum(){
   const chips=wk.slice(0,6).map(x=>'<button class="'+(B[x.w]<60?"r":"y")+'" data-go="'+esc(x.w)+'">'+esc(x.w)+" "+B[x.w]+"%</button>").join("")+(wk.length>6?'<button class="m" data-more="1">+'+(wk.length-6)+' từ khác</button>':"");
   const all=avg(done);
   $("sumBody").innerHTML='<div class="row"><div class="ring" style="--p:'+all+'"><div><div><b>'+all+'%</b><span>trung bình</span></div></div></div>'
-   +'<div class="facts"><p>Đã luyện <b>'+done.length+'</b>/'+W.length+' từ</p><p>Đạt <b>'+pass.length+'</b> từ</p><p class="best">Tốt nhất: <b>'+esc(best.w)+" "+B[best.w]+'%</b></p></div></div>'
+   +'<div class="facts"><p>Đã luyện <b>'+done.length+'</b>/'+W.length+' '+UNIT+'</p><p>Đạt <b>'+pass.length+'</b> '+UNIT+'</p><p class="best">Tốt nhất: <b>'+esc(best.w)+" "+B[best.w]+'%</b></p></div></div>'
    +'<h4>Theo từng âm</h4>'+bars
    +(wk.length?'<h4>Từ cần luyện thêm</h4><div class="chips">'+chips+'</div><button class="again" id="bAgain">Luyện lại '+wk.length+' từ chưa đạt</button>':'');
 }

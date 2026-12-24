@@ -236,7 +236,7 @@ $("sTotW").textContent=W.length;$("sTotP").textContent=P.length*2;
 $("tips").style.gridTemplateColumns=D.sounds.length>2?"repeat(auto-fill,minmax(150px,1fr))":"repeat("+D.sounds.length+",minmax(0,1fr))";
 $("tips").innerHTML=D.sounds.map(x=>'<div><b class="ipa">'+esc0(SL(x))+'</b>'+esc0(x.tip)+'</div>').join("");
 const MANY=D.sounds.length>2;const TIP={};D.sounds.forEach(x=>TIP[x.k]=x);
-if(MANY){$("tips").classList.add("rows");const box=document.createElement("details");box.className="tipsbox";box.innerHTML="<summary>Cách đọc "+D.sounds.length+" âm (bấm để xem)</summary>";const tp=$("tips");tp.replaceWith(box);box.appendChild(tp)}
+if(MANY){$("tips").classList.add("rows");const box=document.createElement("details");box.className="tipsbox";box.innerHTML="<summary>"+(D.tipsTitle?esc0(D.tipsTitle):"Cách đọc "+D.sounds.length+" âm")+" (bấm để xem)</summary>";const tp=$("tips");tp.replaceWith(box);box.appendChild(tp)}
 if(D.sounds.length>1)$("filter").innerHTML='<button data-f="all" aria-pressed="true">Tất cả</button>'+D.sounds.map(x=>'<button data-f="'+x.k+'" aria-pressed="false" class="ipa">'+esc0(SL(x))+'</button>').join("");
 else $("filter").hidden=true;
 if(D.pairNote){$("pNote").textContent=D.pairNote;$("pNote").hidden=false}
@@ -431,7 +431,7 @@ function drawQ(){
     $("qAgain").addEventListener("click",newQuiz);$("qBack").addEventListener("click",()=>{Q.i=Q.items.length-1;drawQ()});return;
   }
   const it=Q.items[Q.i];
-  $("qBox").innerHTML='<p style="margin-top:0">Câu '+(Q.i+1)+'/'+Q.items.length+'. Bấm nghe, rồi chọn âm bạn nghe được.</p><button class="qplay" id="qPlay">Nghe từ</button><div class="qopts">'+Object.entries(D.quiz).filter(([k])=>it.k.includes(k)).map(([k,v])=>'<button data-s="'+k+'"><b class="ipa">'+(v[2]?esc0(v[2]):'/'+esc0(v[0])+'/')+'</b>'+esc0(v[1])+'</button>').join("")+'</div><div class="res" id="qRes" aria-live="polite"></div><div class="qnav"><button id="qPrev"'+(Q.i?'':' disabled')+'>← Câu trước</button><button id="qNext"'+(it.ans?'':' disabled')+'>'+(Q.i+1<Q.items.length?'Câu sau →':'Xem kết quả →')+'</button></div>';
+  $("qBox").innerHTML='<p style="margin-top:0">Câu '+(Q.i+1)+'/'+Q.items.length+'. '+(D.quizPrompt?esc0(D.quizPrompt):'Bấm nghe, rồi chọn âm bạn nghe được.')+'</p><button class="qplay" id="qPlay">Nghe từ</button><div class="qopts">'+Object.entries(D.quiz).filter(([k])=>it.k.includes(k)).map(([k,v])=>'<button data-s="'+k+'"><b class="ipa">'+(v[2]?esc0(v[2]):'/'+esc0(v[0])+'/')+'</b>'+esc0(v[1])+'</button>').join("")+'</div><div class="res" id="qRes" aria-live="polite"></div><div class="qnav"><button id="qPrev"'+(Q.i?'':' disabled')+'>← Câu trước</button><button id="qNext"'+(it.ans?'':' disabled')+'>'+(Q.i+1<Q.items.length?'Câu sau →':'Xem kết quả →')+'</button></div>';
   const show=()=>{const right=it.ans===it.s,b=$("qBox").querySelector('[data-s="'+it.ans+'"]');
     b.classList.add(right?"right":"wrong");if(!right)$("qBox").querySelector('[data-s="'+it.s+'"]').classList.add("right");
     $("qRes").className="res "+(right?"ok":"bad");$("qRes").textContent=(right?"Đúng! ":"Chưa đúng. ")+"Từ vừa nghe là \""+it.w+"\".";$("qNext").disabled=false};
